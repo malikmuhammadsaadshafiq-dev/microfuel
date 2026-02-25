@@ -1,0 +1,8 @@
+'use client';
+import { useEffect } from 'react';
+import { useRouter } from 'next/navigation';
+export default function Dashboard() {
+  const router = useRouter();
+  useEffect(() => { if (!localStorage.getItem('auth_token')) router.push('/auth'); }, [router]);
+  return (<main className="min-h-screen bg-slate-950 text-slate-50 p-8"><div className="max-w-5xl mx-auto"><h1 className="text-3xl font-bold mb-2">MicroFuel</h1><p className="text-slate-400 mb-8">Nutrient-density meal planner for GLP-1 drug users that optimizes protein-per-bite and prevents malnutrition when eating</p><div className="grid grid-cols-1 md:grid-cols-3 gap-6"><div key={0} className="bg-slate-800 rounded-xl p-6"><h3 className="font-semibold text-slate-200 mb-2">Protein-density optimizer algorithm that ranks recipes by grams of protein per 100 calories and auto-suggests high-density additions to hit 60-80g daily protein targets</h3><p className="text-slate-400 text-sm">Feature active</p></div><div key={1} className="bg-slate-800 rounded-xl p-6"><h3 className="font-semibold text-slate-200 mb-2">Micro-nutrient adequacy analyzer that cross-references weekly meal plans against RDIs to flag deficiencies (B12, iron, magnesium) common in low-volume diets</h3><p className="text-slate-400 text-sm">Feature active</p></div><div key={2} className="bg-slate-800 rounded-xl p-6"><h3 className="font-semibold text-slate-200 mb-2">Smart portion scaler that automatically converts standard recipes to 1/3 or 1/2 portions with adjusted cooking times and ingredient shopping lists</h3><p className="text-slate-400 text-sm">Feature active</p></div></div></div></main>);
+}
